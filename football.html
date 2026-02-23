@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Football</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<div class="overlay">
+
+    <!-- HEADER -->
+    <header class="section-box">
+        <h1>⚽ My Hobby: Football</h1>
+    </header>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" aria-label="Main Navigation">
+        <h2>My Hobbies</h2>
+        <a href="index.html">Home</a>
+        <a href="gaming.html">Gaming</a>
+        <a href="football.html" aria-current="page">Football</a>
+    </nav>
+
+    <main>
+
+        <!-- ABOUT -->
+        <section class="section-box">
+            <h2>About Football</h2>
+            <p>
+                I enjoy playing football because it keeps me active, improves teamwork,
+                and is a great way to have fun with friends.
+                I usually play as a winger because I like running fast
+                and creating attacking opportunities.
+            </p>
+        </section>
+
+        <!-- PHOTOS -->
+        <section class="section-box">
+            <h2>Photos</h2>
+            <div class="grid">
+                <figure>
+                    <img src="https://images.pexels.com/photos/47730/the-ball-stadion-football-the-pitch-47730.jpeg">
+                    <figcaption>Match Day Stadium</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://images.pexels.com/photos/102448/pexels-photo-102448.jpeg">
+                    <figcaption>Team Training Session</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://images.pexels.com/photos/399187/pexels-photo-399187.jpeg">
+                    <figcaption>Dribbling Practice</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- EQUIPMENT -->
+        <section class="section-box">
+            <h2>Equipment</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Football Shoes</td><td>Better grip and control</td></tr>
+                    <tr><td>Shin Guards</td><td>Leg protection</td></tr>
+                    <tr><td>Training Cones</td><td>Dribbling drills</td></tr>
+                    <tr><td>Goalkeeper Gloves</td><td>Improve grip</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- POSITION -->
+        <section class="section-box">
+            <h2>My Position: Winger</h2>
+            <ul>
+                <li>⚡ Fast counter-attacks</li>
+                <li>🎯 Accurate crossing</li>
+                <li>🥅 Cutting inside</li>
+                <li>🤝 Supporting midfield</li>
+            </ul>
+        </section>
+
+        <!-- FAVORITE PLAYERS -->
+        <section class="section-box">
+            <h2>My Favourite Players</h2>
+            <ul>
+                <li>Kylian Mbappé</li>
+                <li>Heung-Min Son</li>
+                <li>Lionel Messi</li>
+                <li>Vinícius Jr.</li>
+            </ul>
+        </section>
+
+        <!-- TRAINING -->
+        <section class="section-box">
+            <h2>My Training Routine</h2>
+            <ol>
+                <li>Warm-up</li>
+                <li>Dribbling</li>
+                <li>Sprints</li>
+                <li>Passing</li>
+                <li>Shooting</li>
+                <li>Cool down</li>
+            </ol>
+        </section>
+
+        <!-- MINI GAME -->
+        <section class="section-box">
+            <h2>⚽ Football Mini Game</h2>
+            <p>Click ⚽, avoid ❌. 15 seconds!</p>
+
+            <div id="gameArea" style="position:relative; height:300px; border:2px solid white; overflow:hidden;">
+                <div id="ball" style="position:absolute; font-size:40px; cursor:pointer;">⚽</div>
+            </div>
+
+            <p>Score: <span id="score">0</span></p>
+            <p>Time: <span id="time">15</span>s</p>
+
+            <button id="startBtn">Normal</button>
+            <button id="hardBtn">Hard</button>
+            <button id="resetBtn">Reset</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2025 My Hobby Website</p>
+    </footer>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.addEventListener("mousemove", function(e) {
+        const cursor = document.querySelector(".cursor");
+        if (cursor) {
+            cursor.style.transform =
+                `translate(${e.clientX}px, ${e.clientY}px)`;
+        }
+    });
+
+    const ball = document.getElementById("ball");
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+    const timeDisplay = document.getElementById("time");
+    const startBtn = document.getElementById("startBtn");
+    const hardBtn = document.getElementById("hardBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let score = 0;
+    let timeLeft = 15;
+    let timer = null;
+    let moveInterval = null;
+    let gameRunning = false;
+
+    const fakeBall = document.createElement("div");
+    fakeBall.textContent = "❌";
+    fakeBall.style.position = "absolute";
+    fakeBall.style.fontSize = "40px";
+    fakeBall.style.cursor = "pointer";
+    fakeBall.style.display = "none";
+    gameArea.appendChild(fakeBall);
+
+    function moveElement(element) {
+        const maxX = gameArea.clientWidth - 40;
+        const maxY = gameArea.clientHeight - 40;
+        element.style.left = Math.random() * maxX + "px";
+        element.style.top = Math.random() * maxY + "px";
+    }
+
+    function startGame(speed) {
+        clearInterval(timer);
+        clearInterval(moveInterval);
+
+        score = 0;
+        timeLeft = 15;
+        gameRunning = true;
+
+        scoreDisplay.textContent = score;
+        timeDisplay.textContent = timeLeft;
+
+        timer = setInterval(function () {
+            timeLeft--;
+            timeDisplay.textContent = timeLeft;
+            if (timeLeft <= 0) endGame();
+        }, 1000);
+
+        moveInterval = setInterval(function () {
+            moveElement(ball);
+
+            if (Math.random() < 0.4) {
+                fakeBall.style.display = "block";
+                moveElement(fakeBall);
+            } else {
+                fakeBall.style.display = "none";
+            }
+}, speed);
+    }
+  function endGame() {
+        clearInterval(timer);
+        clearInterval(moveInterval);
+        gameRunning = false;
+        fakeBall.style.display = "none";
+        alert("Game Over! Score: " + score); } function resetGame() {
+        clearInterval(timer);
+        clearInterval(moveInterval);
+        score = 0;
+        timeLeft = 15;
+        gameRunning = false;
+        scoreDisplay.textContent = score;
+        timeDisplay.textContent = timeLeft;
+        fakeBall.style.display = "none";
+        ball.style.left = "0px";
+        ball.style.top = "0px";
+    }
+startBtn.onclick = () => startGame(800);
+    hardBtn.onclick = () => startGame(400);
+    resetBtn.onclick = resetGame;
+
+    ball.onclick = function () {
+        if (!gameRunning) return;
+        score++;
+        scoreDisplay.textContent = score;};
+fakeBall.onclick = function () {
+        if (!gameRunning) return;
+        score--;
+        scoreDisplay.textContent = score;
+    };});
+</script>
+</body>
+</html>
